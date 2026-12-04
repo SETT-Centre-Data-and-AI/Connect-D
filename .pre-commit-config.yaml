@@ -21,6 +21,7 @@ repos:
     # Check for large files
   - id: check-added-large-files
     name: Check for files larger than 10 MB
+    exclude: ^src/connectd/(vocabularies|mappings)/.*\.csv$
     args: [--maxkb=10000]
 
     # Add end of file blank line

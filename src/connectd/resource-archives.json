@@ -1,0 +1,35 @@
+{
+  "archives": {
+    "mappings": {
+      "files": [
+        "ADMISSION_SOURCE.csv",
+        "DIAGNOSIS_PROVENANCE.csv",
+        "ETHNICITY.csv",
+        "GENDER.csv"
+      ],
+      "sha256": "97d399b2e03b55ce456b245bd8d9b35d3c23284bd8ec85f1e9be0150dacaaf33"
+    },
+    "vocabularies": {
+      "files": [
+        "ACUITY.csv",
+        "ADMISSION_METHOD.csv",
+        "ADMISSION_SOURCE.csv",
+        "ADMITTED_FROM_OMOP.csv",
+        "CHIEF_COMPLAINT.csv",
+        "CONDITION_TYPE.csv",
+        "DIAGNOSIS_PROVENANCE.csv",
+        "DISCHARGE_DESTINATION.csv",
+        "ED_ARRIVAL_MODE.csv",
+        "ED_DISCHARGE_DESTINATION.csv",
+        "ED_DISCHARGE_STATUS.csv",
+        "ETHNICITY_NHS.csv",
+        "GENDER_NHS.csv",
+        "GENDER_OMOP.csv",
+        "RACE_OMOP.csv",
+        "SPECIALTY.csv",
+        "TREATMENT_FUNCTION.csv"
+      ],
+      "sha256": "bb270460f38e455cf0304813195bce189b467245c99948f858ca8b4dcbf95ade"
+    }
+  }
+}

@@ -15,7 +15,7 @@ To install in development mode, we recommend using uv.
 git clone https://github.com/SETT-Centre-Data-and-AI/XXX_set_package_name_XXX.git
 ```
 
-3) Navigate to the repositry (`cd ...\XXX_set_package_name_XXX\`) and execute:
+3) Navigate to the repository (`cd ...\XXX_set_package_name_XXX\`) and execute:
 ```
-uv sync --group dev
+uv sync
 ```

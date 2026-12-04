@@ -38,6 +38,7 @@ jobs:
       package-slug: ${{ needs.load-identity.outputs.package-slug }}
       private-repo: ${{ needs.load-identity.outputs.private-repo }}
       public-repo: ${{ needs.load-identity.outputs.public-repo }}
+      public-repo-incoming-branch: ${{ needs.load-identity.outputs.public-repo-incoming-branch }}
       build-smoke-python-version: ${{ needs.load-identity.outputs.build-smoke-python-version }}
       version-check-python-version: ${{ needs.load-identity.outputs.version-check-python-version }}
       publish-python-version: ${{ needs.load-identity.outputs.publish-python-version }}
