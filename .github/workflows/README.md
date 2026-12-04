@@ -25,6 +25,7 @@ Set configuration values once in this file:
 - `package-slug`
 - `private-repo`
 - `public-repo`
+- `public-repo-incoming-branch`
 - `build-smoke-python-version`
 - `version-check-python-version`
 - `publish-python-version`
@@ -45,6 +46,7 @@ This file calls the central stable orchestrator:
 ## `sync-from-public.yaml`
 
 Use this workflow for manual pullback from a selected public branch to private.
+
 
 ## Optional `pre-install.sh`
 

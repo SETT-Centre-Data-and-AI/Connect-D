@@ -1,0 +1,140 @@
+{
+  "version_date": "20261125",
+  "vocabulary_files": {
+    "ACUITY.csv": true,
+    "ADMISSION_METHOD.csv": true,
+    "ADMISSION_SOURCE.csv": true,
+    "ADMITTED_FROM_OMOP.csv": true,
+    "BNF.csv": false,
+    "CHIEF_COMPLAINT.csv": true,
+    "CONDITION_TYPE.csv": true,
+    "DESTINATION_OF_DISCHARGE.csv": false,
+    "DIAGNOSIS_ICD10.csv": false,
+    "DIAGNOSIS_ICD10CM.csv": false,
+    "DIAGNOSIS_PROVENANCE.csv": true,
+    "DIAGNOSIS_SNOMED.csv": false,
+    "DISCHARGE_DESTINATION.csv": true,
+    "DMD.csv": false,
+    "ED_ARRIVAL_MODE.csv": true,
+    "ED_DISCHARGE_DESTINATION.csv": true,
+    "ED_DISCHARGE_STATUS.csv": true,
+    "ETHNICITY_NHS.csv": true,
+    "GENDER_NHS.csv": true,
+    "GENDER_OMOP.csv": true,
+    "LOINC.csv": false,
+    "RACE_OMOP.csv": true,
+    "RXNORM.csv": false,
+    "RXNORMX.csv": false,
+    "SPECIALTY.csv": true,
+    "TREATMENT_FUNCTION.csv": true,
+    "UCUM.csv": false
+  },
+  "mapping_files": {
+    "ADMISSION_SOURCE.csv": true,
+    "DIAGNOSIS_ICD10CM_SNOMED.csv": false,
+    "DIAGNOSIS_ICD10_SNOMED.csv": false,
+    "DIAGNOSIS_PROVENANCE.csv": true,
+    "DMD_RXNORM.csv": false,
+    "DMD_RXNORMX.csv": false,
+    "ETHNICITY.csv": true,
+    "GENDER.csv": true
+  },
+  "mappings": {
+    "ADMISSION_SOURCE.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "ADMISSION_SOURCE.csv",
+          "prefix": "nhs"
+        },
+        {
+          "vocabulary": "ADMITTED_FROM_OMOP.csv",
+          "prefix": "admitted_from"
+        }
+      ]
+    },
+    "DIAGNOSIS_PROVENANCE.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "DIAGNOSIS_PROVENANCE.csv",
+          "prefix": "diagnosis_provenance"
+        },
+        {
+          "vocabulary": "CONDITION_TYPE.csv",
+          "prefix": "condition_type"
+        }
+      ]
+    },
+    "ETHNICITY.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "ETHNICITY_NHS.csv",
+          "prefix": "nhs"
+        },
+        {
+          "vocabulary": "RACE_OMOP.csv",
+          "prefix": "race"
+        }
+      ]
+    },
+    "GENDER.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "GENDER_NHS.csv",
+          "prefix": "nhs"
+        },
+        {
+          "vocabulary": "GENDER_OMOP.csv",
+          "prefix": "gender"
+        }
+      ]
+    },
+    "DIAGNOSIS_ICD10_SNOMED.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "DIAGNOSIS_ICD10.csv",
+          "prefix": "icd10"
+        },
+        {
+          "vocabulary": "DIAGNOSIS_SNOMED.csv",
+          "prefix": "snomed"
+        }
+      ]
+    },
+    "DIAGNOSIS_ICD10CM_SNOMED.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "DIAGNOSIS_ICD10CM.csv",
+          "prefix": "icd10cm"
+        },
+        {
+          "vocabulary": "DIAGNOSIS_SNOMED.csv",
+          "prefix": "snomed"
+        }
+      ]
+    },
+    "DMD_RXNORM.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "DMD.csv",
+          "prefix": "dmd"
+        },
+        {
+          "vocabulary": "RXNORM.csv",
+          "prefix": "rxnorm"
+        }
+      ]
+    },
+    "DMD_RXNORMX.csv": {
+      "vocabularies": [
+        {
+          "vocabulary": "DMD.csv",
+          "prefix": "dmd"
+        },
+        {
+          "vocabulary": "RXNORMX.csv",
+          "prefix": "rxnormx"
+        }
+      ]
+    }
+  }
+}

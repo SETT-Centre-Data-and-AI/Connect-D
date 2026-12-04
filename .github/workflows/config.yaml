@@ -17,6 +17,8 @@ on:
         value: ${{ jobs.export-identity.outputs.private-repo }}
       public-repo:
         value: ${{ jobs.export-identity.outputs.public-repo }}
+      public-repo-incoming-branch:
+        value: ${{ jobs.export-identity.outputs.public-repo-incoming-branch }}
       build-smoke-python-version:
         value: ${{ jobs.export-identity.outputs.build-smoke-python-version }}
       version-check-python-version:
@@ -41,6 +43,7 @@ jobs:
       package-slug: ${{ steps.set.outputs.package-slug }}
       private-repo: ${{ steps.set.outputs.private-repo }}
       public-repo: ${{ steps.set.outputs.public-repo }}
+      public-repo-incoming-branch: ${{ steps.set.outputs.public-repo-incoming-branch }}
       build-smoke-python-version: ${{ steps.set.outputs.build-smoke-python-version }}
       version-check-python-version: ${{ steps.set.outputs.version-check-python-version }}
       publish-python-version: ${{ steps.set.outputs.publish-python-version }}
@@ -59,15 +62,16 @@ jobs:
       PACKAGE_SLUG: connectd                  # e.g., your-package (URL-safe)
 
       # Repositories
-      PRIVATE_REPO: tbc_private                  # Use owner/repo only (no github.com prefix)
-      PUBLIC_REPO: tbc                    # Use owner/repo only (no github.com prefix)
+      PRIVATE_REPO: SETT-Centre-Data-and-AI/Connect-D_development
+      PUBLIC_REPO: SETT-Centre-Data-and-AI/Connect-D
+      PUBLIC_REPO_INCOMING_BRANCH: incoming_from_private
 
       # Runtime and policy defaults
       BUILD_SMOKE_PYTHON_VERSION: '3.13'
       VERSION_CHECK_PYTHON_VERSION: '3.13'
       PUBLISH_PYTHON_VERSION: '3.13'
       PUBLISH_ON_RELEASE: 'false'                         # set 'true' to auto-publish on public release merges
-      SYNC_TO_PUBLIC: 'false'                             # set 'true' to auto-sync private release to public
+      SYNC_TO_PUBLIC: 'true'                              # Sync private release to public via the central workflow
       TEST_MATRIX_JSON: ''                                # optional compact JSON; empty uses central defaults
 
     # ================================================ #
@@ -82,6 +86,7 @@ jobs:
         echo "package-slug=$PACKAGE_SLUG" >> "$GITHUB_OUTPUT"
         echo "private-repo=$PRIVATE_REPO" >> "$GITHUB_OUTPUT"
         echo "public-repo=$PUBLIC_REPO" >> "$GITHUB_OUTPUT"
+        echo "public-repo-incoming-branch=$PUBLIC_REPO_INCOMING_BRANCH" >> "$GITHUB_OUTPUT"
         echo "build-smoke-python-version=$BUILD_SMOKE_PYTHON_VERSION" >> "$GITHUB_OUTPUT"
         echo "version-check-python-version=$VERSION_CHECK_PYTHON_VERSION" >> "$GITHUB_OUTPUT"
         echo "publish-python-version=$PUBLISH_PYTHON_VERSION" >> "$GITHUB_OUTPUT"

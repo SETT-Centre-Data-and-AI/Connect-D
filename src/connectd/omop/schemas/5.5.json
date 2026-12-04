@@ -1,0 +1,5478 @@
+{
+  "cdm_version": "5.5",
+  "provenance": {
+    "repository": "https://github.com/OHDSI/CommonDataModel",
+    "release": "v5.5.0",
+    "commit": "ba3dc1b651cc243279052bca3d051485c3ec1136",
+    "table_specification": "https://raw.githubusercontent.com/OHDSI/CommonDataModel/ba3dc1b651cc243279052bca3d051485c3ec1136/inst/csv/OMOP_CDMv5.5_Table_Level.csv",
+    "table_sha256": "42553b33bd7ec7085b0bc8df029fc6fd83aaa12650686bb259c4d492a10eb95d",
+    "field_specification": "https://raw.githubusercontent.com/OHDSI/CommonDataModel/ba3dc1b651cc243279052bca3d051485c3ec1136/inst/csv/OMOP_CDMv5.5_Field_Level.csv",
+    "field_sha256": "7089ca523c13a29ec42ae55d4ef857a67bde0718a777c221858fad029b939994"
+  },
+  "tables": {
+    "person": {
+      "schema": "CDM",
+      "required": true,
+      "columns": [
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gender_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Gender"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "year_of_birth",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "month_of_birth",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "day_of_birth",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "birth_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "race_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Race"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "ethnicity_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Ethnicity"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "location_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "location",
+            "column": "location_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "care_site_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "care_site",
+            "column": "care_site_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gender_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gender_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "race_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "race_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "ethnicity_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "ethnicity_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "observation_period": {
+      "schema": "CDM",
+      "required": true,
+      "columns": [
+        {
+          "name": "observation_period_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_period_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_period_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "period_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        }
+      ]
+    },
+    "visit_occurrence": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Visit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_start_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_type_concept_id",
+          "cdm_type": "Integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "care_site_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "care_site",
+            "column": "care_site_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "admitted_from_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Visit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "admitted_from_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "discharged_to_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Visit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "discharged_to_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "preceding_visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "visit_detail": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Visit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_start_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "care_site_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "care_site",
+            "column": "care_site_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "admitted_from_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Visit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "admitted_from_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "discharged_to_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "discharged_to_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Visit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "preceding_visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "parent_visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "condition_occurrence": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "condition_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Condition"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_start_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_status_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Condition Status"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "stop_reason",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_status_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "drug_exposure": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "drug_exposure_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Drug"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_exposure_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_exposure_start_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_exposure_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_exposure_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "verbatim_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "stop_reason",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "refills",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "quantity",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "days_supply",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "sig",
+          "cdm_type": "varchar(MAX)",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "route_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Route"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "lot_number",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "route_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "dose_unit_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "procedure_occurrence": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "procedure_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Procedure"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "modifier_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "quantity",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "procedure_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "modifier_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "device_exposure": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "device_exposure_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Device"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "device_exposure_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_exposure_start_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_exposure_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_exposure_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "unique_device_id",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "production_id",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "quantity",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "device_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Unit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "measurement": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "measurement_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Measurement"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_time",
+          "cdm_type": "varchar(10)",
+          "max_length": 10,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "operator_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_number",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Unit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "range_low",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "range_high",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "measurement_event_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "meas_event_field_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "observation": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "observation_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_number",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_string",
+          "cdm_type": "varchar(60)",
+          "max_length": 60,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "qualifier_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Unit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "qualifier_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "observation_event_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "obs_event_field_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "death": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "death_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "death_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "death_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "cause_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cause_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cause_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "note": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "note_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "note_class_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_title",
+          "cdm_type": "varchar(250)",
+          "max_length": 250,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_text",
+          "cdm_type": "varchar(MAX)",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "encoding_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "language_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "provider",
+            "column": "provider_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_event_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_event_field_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "note_nlp": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "note_nlp_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "note",
+            "column": "note_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "section_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "snippet",
+          "cdm_type": "varchar(250)",
+          "max_length": 250,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "\"offset\"",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "lexical_variant",
+          "cdm_type": "varchar(250)",
+          "max_length": 250,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_nlp_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "note_nlp_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "nlp_system",
+          "cdm_type": "varchar(250)",
+          "max_length": 250,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "nlp_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "nlp_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "term_exists",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "term_temporal",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "term_modifiers",
+          "cdm_type": "varchar(2000)",
+          "max_length": 2000,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "specimen": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "specimen_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specimen_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specimen_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "specimen_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specimen_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "quantity",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "anatomic_site_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "disease_status_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specimen_source_id",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specimen_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "unit_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "anatomic_site_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "disease_status_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_occurrence_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_occurrence",
+            "column": "visit_occurrence_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "visit_detail_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "visit_detail",
+            "column": "visit_detail_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "fact_relationship": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "domain_concept_id_1",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "fact_id_1",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "domain_concept_id_2",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "fact_id_2",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "location": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "location_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "address_1",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "address_2",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "city",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "state",
+          "cdm_type": "varchar(2)",
+          "max_length": 2,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "zip",
+          "cdm_type": "varchar(9)",
+          "max_length": 9,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "county",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "location_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "country_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "country_source_value",
+          "cdm_type": "varchar(80)",
+          "max_length": 80,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "latitude",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "longitude",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "care_site": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "care_site_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "care_site_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "place_of_service_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "location_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "location",
+            "column": "location_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "care_site_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "place_of_service_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "provider": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "provider_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "npi",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "dea",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specialty_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "care_site_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "care_site",
+            "column": "care_site_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "year_of_birth",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gender_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Gender"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "provider_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specialty_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "specialty_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gender_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gender_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "payer_plan_period": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "payer_plan_period_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "payer_plan_period_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "payer_plan_period_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "payer_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "payer_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "payer_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "plan_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "plan_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "plan_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "sponsor_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "sponsor_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "sponsor_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "family_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "stop_reason_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "stop_reason_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "stop_reason_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "cost": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "cost_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cost_event_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cost_domain_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "domain",
+            "column": "domain_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cost_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "currency_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "total_charge",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "total_cost",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "total_paid",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_by_payer",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_by_patient",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_patient_copay",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_patient_coinsurance",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_patient_deductible",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_by_primary",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_ingredient_cost",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "paid_dispensing_fee",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "payer_plan_period_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "amount_allowed",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "revenue_code_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "revenue_code_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drg_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drg_source_value",
+          "cdm_type": "varchar(3)",
+          "max_length": 3,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "drug_era": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "drug_era_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Drug"
+          ],
+          "concept_classes": [
+            "Ingredient"
+          ]
+        },
+        {
+          "name": "drug_era_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_era_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_exposure_count",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "gap_days",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "dose_era": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "dose_era_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Drug"
+          ],
+          "concept_classes": [
+            "Ingredient"
+          ]
+        },
+        {
+          "name": "unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Unit"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "dose_value",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "dose_era_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "dose_era_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "condition_era": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "condition_era_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Condition"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_era_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_era_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "condition_occurrence_count",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "episode": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "episode_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "person_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "person",
+            "column": "person_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Episode"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_start_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_end_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_parent_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "episode",
+            "column": "episode_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_number",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_object_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Procedure",
+            "Regimen"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Type Concept"
+          ],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_source_value",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "episode_event": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "episode_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "episode",
+            "column": "episode_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "event_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "episode_event_field_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [
+            "Metadata"
+          ],
+          "concept_classes": []
+        }
+      ]
+    },
+    "metadata": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "metadata_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "metadata_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "metadata_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "name",
+          "cdm_type": "varchar(250)",
+          "max_length": 250,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_string",
+          "cdm_type": "varchar(250)",
+          "max_length": 250,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "value_as_number",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "metadata_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "metadata_datetime",
+          "cdm_type": "datetime",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "cdm_source": {
+      "schema": "CDM",
+      "required": false,
+      "columns": [
+        {
+          "name": "cdm_source_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_source_abbreviation",
+          "cdm_type": "varchar(25)",
+          "max_length": 25,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_holder",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "source_description",
+          "cdm_type": "varchar(MAX)",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "source_documentation_reference",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_etl_reference",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "source_release_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_release_identifier",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_release_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_version",
+          "cdm_type": "varchar(10)",
+          "max_length": 10,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cdm_version_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "vocabulary_version",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "domain_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "domain",
+            "column": "domain_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "vocabulary_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "vocabulary",
+            "column": "vocabulary_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_class_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept_class",
+            "column": "concept_class_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "standard_concept",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_code",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "invalid_reason",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "vocabulary": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "vocabulary_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "vocabulary_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "vocabulary_reference",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "vocabulary_version",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "vocabulary_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "domain": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "domain_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "domain_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "domain_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept_class": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "concept_class_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_class_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_class_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept_relationship": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "concept_id_1",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_id_2",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "relationship",
+            "column": "relationship_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "invalid_reason",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "relationship": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "relationship_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "is_hierarchical",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "defines_ancestry",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "reverse_relationship_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept_synonym": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_synonym_name",
+          "cdm_type": "varchar(1000)",
+          "max_length": 1000,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "language_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept_ancestor": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "ancestor_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "descendant_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "min_levels_of_separation",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "max_levels_of_separation",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "source_to_concept_map": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "source_code",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "source_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "source_vocabulary_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "source_code_description",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "target_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "target_vocabulary_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "vocabulary",
+            "column": "vocabulary_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "invalid_reason",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "drug_strength": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "drug_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "ingredient_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "amount_value",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "amount_unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "numerator_value",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "numerator_unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "denominator_value",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "denominator_unit_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "box_size",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "valid_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "invalid_reason",
+          "cdm_type": "varchar(1)",
+          "max_length": 1,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "pack_content": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "pack_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "drug_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "amount",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "box_size",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept_metadata": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_category",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "reuse_status",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "concept_relationship_metadata": {
+      "schema": "VOCAB",
+      "required": false,
+      "columns": [
+        {
+          "name": "concept_id_1",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "concept_id_2",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "relationship",
+            "column": "relationship_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_predicate_id",
+          "cdm_type": "varchar(20)",
+          "max_length": 20,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "relationship_group",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "mapping_source",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "confidence",
+          "cdm_type": "float",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "mapping_tool",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "mapper",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "reviewer",
+          "cdm_type": "varchar(50)",
+          "max_length": 50,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "cohort": {
+      "schema": "RESULTS",
+      "required": false,
+      "columns": [
+        {
+          "name": "cohort_definition_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "subject_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cohort_start_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cohort_end_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    },
+    "cohort_definition": {
+      "schema": "RESULTS",
+      "required": false,
+      "columns": [
+        {
+          "name": "cohort_definition_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cohort_definition_name",
+          "cdm_type": "varchar(255)",
+          "max_length": 255,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cohort_definition_description",
+          "cdm_type": "varchar(MAX)",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "definition_type_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cohort_definition_syntax",
+          "cdm_type": "varchar(MAX)",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "subject_concept_id",
+          "cdm_type": "integer",
+          "max_length": null,
+          "required": true,
+          "primary_key": false,
+          "foreign_key": {
+            "table": "concept",
+            "column": "concept_id"
+          },
+          "concept_domains": [],
+          "concept_classes": []
+        },
+        {
+          "name": "cohort_initiation_date",
+          "cdm_type": "date",
+          "max_length": null,
+          "required": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "concept_domains": [],
+          "concept_classes": []
+        }
+      ]
+    }
+  }
+}

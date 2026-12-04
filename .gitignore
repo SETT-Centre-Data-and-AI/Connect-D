@@ -6,6 +6,7 @@ __pycache__
 tests/outputs
 .ruff_cache
 .pytest_cache
+.ai/
 
 # C extensions
 *.so
@@ -118,6 +119,11 @@ venv.bak/
 pytest_temp/
 .pytest_temp/
 tmp*/
-
+data/
+notebooks/
 
 # Project Keep
+!/src/connectd/dictionaries/Connect-D - Data Dictionary v*.xlsx
+!/src/connectd/synthetic/*.csv
+!/src/connectd/vocabularies/vocabularies.zip
+!/src/connectd/mappings/mappings.zip

@@ -1,6 +1,6 @@
 [project]
 name = "connectd"
-version = "0.1.0"
+version = "0.3.1"
 description = "Package to validate a dementia dataset against the Wessex SDE Connect-D dictionary, perform data quality analysis, and transform the dataset to OMOP."
 authors = [{ name = "Cai Davis", email = "Cai.Davis@uhs.nhs.uk" },
 { name = "Ananya Pandey", email = "Ananya.Pandey@uhs.nhs.uk" }]
@@ -10,8 +10,11 @@ requires-python = ">=3.11,<4"
 
 # Dependencies
 dependencies = [
-  "datakraken",
-  "valediction",
+  "certifi>=2026.7.22",
+  "pandas>=2.0,<3.0",
+  "pandasql>=0.7.3,<1.0",
+  "requests>=2.34.2",
+  "valediction>=1.9.1,<2.0.0",
 ]
 
 # Development
@@ -28,7 +31,7 @@ dev = [
 # UV Private Source
 [[tool.uv.index]]
 name = "rds"
-url = "https://pypi.rdsdev.uhs.nhs.uk/"
+url = "https://pypi.rds.uhs.nhs.uk/"
 explicit = true
 
 [tool.uv.sources]
@@ -38,6 +41,7 @@ explicit = true
 
 [tool.uv]
 system-certs = true
+link-mode = "copy"
 
 # Build System
 [build-system]
@@ -48,10 +52,18 @@ build-backend = "hatchling.build"
 include = [
     "src/connectd",
 ]
+exclude = [
+    "src/connectd/vocabularies/*.csv",
+    "src/connectd/mappings/*.csv",
+]
 
 [tool.hatch.build.targets.wheel]
 include = [
     "src/connectd",
+]
+exclude = [
+    "src/connectd/vocabularies/*.csv",
+    "src/connectd/mappings/*.csv",
 ]
 
 [tool.hatch.build.targets.wheel.sources]
@@ -62,10 +74,14 @@ packages = [
   { include = "connectd", from = "src" },
 ]
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = ["integration: requires network access to the NHSBSA API"]
+
 # Poetry Private Source
 [[tool.poetry.source]]
 name = "rds"
-url = "https://pypi.rdsdev.uhs.nhs.uk/"
+url = "https://pypi.rds.uhs.nhs.uk/"
 priority = "supplemental"
 
 # Commitizen
