@@ -1,6 +1,6 @@
 [project]
 name = "connectd"
-version = "0.3.0"
+version = "0.3.1"
 description = "Package to validate a dementia dataset against the Wessex SDE Connect-D dictionary, perform data quality analysis, and transform the dataset to OMOP."
 authors = [{ name = "Cai Davis", email = "Cai.Davis@uhs.nhs.uk" },
 { name = "Ananya Pandey", email = "Ananya.Pandey@uhs.nhs.uk" }]

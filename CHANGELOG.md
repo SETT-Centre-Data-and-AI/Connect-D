@@ -1,3 +1,9 @@
+## v0.3.1 (2026-12-04)
+
+### Feat
+
+- **installation-guide**: added pip install from git
+
 ## v0.3.0 (2026-12-04)
 
 ### Feat
